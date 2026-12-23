@@ -1,7 +1,7 @@
 # Everyone is welcome: search engines and AI crawlers alike.
 #
-# This file sits at the root of sideeffects69.github.io because crawlers only read robots.txt from the root of a domain.
-# The site it covers is https://sideeffects69.github.io/Magic-Apply-Jobs/
+# This file sits at the root of goodbyte-studio.github.io because crawlers only read robots.txt from the root of a domain.
+# The site it covers is https://goodbyte-studio.github.io/Magic-Apply-Jobs/
 
 User-agent: *
 Allow: /
@@ -35,4 +35,6 @@ User-agent: Bytespider
 User-agent: Diffbot
 Allow: /
 
-Sitemap: https://sideeffects69.github.io/Magic-Apply-Jobs/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/Magic-Apply-Jobs/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/NovelForge/sitemap.xml
+Sitemap: https://goodbyte-studio.github.io/goodbyte-studio-site/sitemap.xml

@@ -18,8 +18,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-SITE_URL = "https://sideeffects69.github.io/Magic-Apply-Jobs/"
-ALLOWED_OUTSIDE = ("https://github.com/sideeffects69/Magic-Apply-Jobs", "https://www.linkedin.com/help/linkedin/answer/")
+SITE_URL = "https://goodbyte-studio.github.io/Magic-Apply-Jobs/"
+ALLOWED_OUTSIDE = ("https://github.com/goodbyte-studio/Magic-Apply-Jobs", "https://www.linkedin.com/help/linkedin/answer/")
 
 
 def _load(name: str, filename: str):
@@ -435,5 +435,5 @@ def test_every_readme_link_and_image_points_at_something_real():
 
 def test_the_readme_links_to_the_website_and_the_downloads():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert SITE_URL in readme and "https://github.com/sideeffects69/Magic-Apply-Jobs/releases" in readme
+    assert SITE_URL in readme and "https://github.com/goodbyte-studio/Magic-Apply-Jobs/releases" in readme
     assert "releases/latest" not in readme, "every release is a pre-release, so 'latest' does not list them"

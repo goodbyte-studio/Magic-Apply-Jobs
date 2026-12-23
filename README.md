@@ -5,11 +5,11 @@
 **A free, open-source job application assistant.**<br>
 It applies on LinkedIn *and* on the company's own career site, from your own computer.
 
-[![License: MIT](https://img.shields.io/github/license/sideeffects69/Magic-Apply-Jobs?color=4f46e5)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/sideeffects69/Magic-Apply-Jobs?include_prereleases&color=4f46e5)](https://github.com/sideeffects69/Magic-Apply-Jobs/releases)
-[![Website](https://img.shields.io/badge/website-live-4f46e5)](https://sideeffects69.github.io/Magic-Apply-Jobs/)
+[![License: MIT](https://img.shields.io/github/license/goodbyte-studio/Magic-Apply-Jobs?color=4f46e5)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/goodbyte-studio/Magic-Apply-Jobs?include_prereleases&color=4f46e5)](https://github.com/goodbyte-studio/Magic-Apply-Jobs/releases)
+[![Website](https://img.shields.io/badge/website-live-4f46e5)](https://goodbyte-studio.github.io/Magic-Apply-Jobs/)
 
-[Website](https://sideeffects69.github.io/Magic-Apply-Jobs/) &nbsp;·&nbsp; [Download](https://github.com/sideeffects69/Magic-Apply-Jobs/releases) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Get started](#get-started) &nbsp;·&nbsp; [Report an issue](https://github.com/sideeffects69/Magic-Apply-Jobs/issues)
+[Website](https://goodbyte-studio.github.io/Magic-Apply-Jobs/) &nbsp;·&nbsp; [Download](https://github.com/goodbyte-studio/Magic-Apply-Jobs/releases) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Get started](#get-started) &nbsp;·&nbsp; [Report an issue](https://github.com/goodbyte-studio/Magic-Apply-Jobs/issues)
 
 <img src="docs/assets/screenshot-run.png" alt="The Magic Apply - Jobs control panel on the Run tab, with an activity log showing a job applied for on a company website." width="760">
 
@@ -56,7 +56,7 @@ Magic Apply - Jobs finds roles that match your search, applies with **LinkedIn E
 
 ### Windows: one portable file
 
-**Download `MagicApply.exe` from the [Releases page](https://github.com/sideeffects69/Magic-Apply-Jobs/releases)** and double-click it. The control panel opens in your browser. There is no installer and no Python needed; it only needs **Google Chrome**.
+**Download `MagicApply.exe` from the [Releases page](https://github.com/goodbyte-studio/Magic-Apply-Jobs/releases)** and double-click it. The control panel opens in your browser. There is no installer and no Python needed; it only needs **Google Chrome**.
 
 Compare the file's SHA-256 with the one in the release notes (`certutil -hashfile MagicApply.exe SHA256`). The exe is not code-signed, so Windows SmartScreen may say "Windows protected your PC" the first time: click *More info*, then *Run anyway*. Because it can drive a browser it is sometimes flagged by antivirus programs; if yours complains, build it yourself with `build_exe.bat` so you know exactly what is inside. `MagicApply.exe --selftest` checks that everything the exe needs is bundled.
 
@@ -82,7 +82,7 @@ The control panel is reachable only from your own computer, and it refuses reque
 ### Developers: from source
 
 ```bash
-git clone https://github.com/sideeffects69/Magic-Apply-Jobs.git
+git clone https://github.com/goodbyte-studio/Magic-Apply-Jobs.git
 cd Magic-Apply-Jobs
 pip install -r requirements.txt
 python app.py
@@ -125,7 +125,7 @@ To keep your details, use the bar at the top of the control panel:
 
 What a backup contains: settings, resume text, uploaded and generated resume files, applied-jobs history. It does not contain the failed-jobs list, logs, screenshots or the browser profile.
 
-**Something went wrong? Send a report.** Because the log and the failed-jobs list are erased with everything else, click **Download report** *before* you close the tool (the Finish & erase window offers it too). It saves a plain-text file (`MagicApply-report-<date>.txt`) with the last part of the activity log, why jobs failed, and which settings were on. Your name, email, phone, address, passwords, API keys, links to you and folder names are masked, and it leaves out your applied-jobs list and screenshots. The masking is automatic and can miss things, so **read the file before you share it**, then attach it to an [issue](https://github.com/sideeffects69/Magic-Apply-Jobs/issues).
+**Something went wrong? Send a report.** Because the log and the failed-jobs list are erased with everything else, click **Download report** *before* you close the tool (the Finish & erase window offers it too). It saves a plain-text file (`MagicApply-report-<date>.txt`) with the last part of the activity log, why jobs failed, and which settings were on. Your name, email, phone, address, passwords, API keys, links to you and folder names are masked, and it leaves out your applied-jobs list and screenshots. The masking is automatic and can miss things, so **read the file before you share it**, then attach it to an [issue](https://github.com/goodbyte-studio/Magic-Apply-Jobs/issues).
 
 **Where it lives while the tool is open:** in a private per-user folder, never inside the project folder, so you can zip, copy or share the project without any of your data going along:
 
@@ -161,13 +161,13 @@ These are real screenshots of the control panel. The person, companies and jobs 
 
 **Does it store or upload my data?** No. It runs on your computer and erases your details when you close it. If you turn on the optional AI answers, the question, the job description and your "about me" text are sent to the AI provider you choose.
 
-The [website](https://sideeffects69.github.io/Magic-Apply-Jobs/) has the full [FAQ](https://sideeffects69.github.io/Magic-Apply-Jobs/faq/) and longer guides:
+The [website](https://goodbyte-studio.github.io/Magic-Apply-Jobs/) has the full [FAQ](https://goodbyte-studio.github.io/Magic-Apply-Jobs/faq/) and longer guides:
 
-- [How to auto apply on LinkedIn, step by step](https://sideeffects69.github.io/Magic-Apply-Jobs/how-to-auto-apply-on-linkedin/)
-- [LinkedIn Easy Apply limit: how many per day?](https://sideeffects69.github.io/Magic-Apply-Jobs/linkedin-easy-apply-limit/)
-- [Is LinkedIn auto apply safe? The risks, plainly](https://sideeffects69.github.io/Magic-Apply-Jobs/is-linkedin-auto-apply-safe/)
-- [Auto apply on company career sites: how it works](https://sideeffects69.github.io/Magic-Apply-Jobs/apply-on-company-websites/)
-- [Free LinkedIn auto apply tools: open source vs extensions](https://sideeffects69.github.io/Magic-Apply-Jobs/free-linkedin-auto-apply-tools/)
+- [How to auto apply on LinkedIn, step by step](https://goodbyte-studio.github.io/Magic-Apply-Jobs/how-to-auto-apply-on-linkedin/)
+- [LinkedIn Easy Apply limit: how many per day?](https://goodbyte-studio.github.io/Magic-Apply-Jobs/linkedin-easy-apply-limit/)
+- [Is LinkedIn auto apply safe? The risks, plainly](https://goodbyte-studio.github.io/Magic-Apply-Jobs/is-linkedin-auto-apply-safe/)
+- [Auto apply on company career sites: how it works](https://goodbyte-studio.github.io/Magic-Apply-Jobs/apply-on-company-websites/)
+- [Free LinkedIn auto apply tools: open source vs extensions](https://goodbyte-studio.github.io/Magic-Apply-Jobs/free-linkedin-auto-apply-tools/)
 
 ## Manual install and configuration
 
@@ -197,7 +197,7 @@ Then run `runAiBot.py`. To open the control panel instead (settings, run control
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first: run the tests, keep changes small and tested, and never commit personal data. To report a problem, use **Download report** in the control panel and attach the file to an [issue](https://github.com/sideeffects69/Magic-Apply-Jobs/issues).
+Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first: run the tests, keep changes small and tested, and never commit personal data. To report a problem, use **Download report** in the control panel and attach the file to an [issue](https://github.com/goodbyte-studio/Magic-Apply-Jobs/issues).
 
 ## Disclaimer and terms of use
 
@@ -217,3 +217,7 @@ Please consider the following:
 Free and open source under the **MIT License** (see [`LICENSE`](LICENSE)). You are free to use, copy, modify, and distribute it, including in commercial and closed-source work, as long as the copyright notice and permission notice are preserved. It is provided "as is", without warranty of any kind.
 
 Parts of this project build on earlier MIT-licensed work; that work's copyright notice is preserved in the [`LICENSE`](LICENSE) file, as the MIT License requires.
+
+## Goodbyte Studio
+
+Explore the [Goodbyte Studio project portfolio](https://goodbyte-studio.github.io/goodbyte-studio-site/) for the studio's current project listings and updates.

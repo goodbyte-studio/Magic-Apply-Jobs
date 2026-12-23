@@ -1,6 +1,6 @@
 # The website's sources
 
-The public website (https://sideeffects69.github.io/Magic-Apply-Jobs/) is served by GitHub Pages from the `docs/` folder. **Do not edit
+The public website (https://goodbyte-studio.github.io/Magic-Apply-Jobs/) is served by GitHub Pages from the `docs/` folder. **Do not edit
 the generated pages in `docs/` by hand**: edit the sources here and rebuild.
 
 | File | What it holds |
@@ -9,7 +9,7 @@ the generated pages in `docs/` by hand**: edit the sources here and rebuild.
 | `content/*.html` | The body of each page (`home.html`, `how-to.html`, ...). Use `{{link:slug}}` for links between pages, `{{base}}` for assets, and `{{RELEASES}}`, `{{REPO}}` and the other tokens listed in `build.py`. |
 | `template.html` | The page shell: head, Open Graph and Twitter tags, structured data slot. |
 | `build.py` | Renders `docs/` (pages, `sitemap.xml`, and the HTML site map). |
-| `root-domain/` | Files that belong at the root of `sideeffects69.github.io` (`robots.txt`, `llms.txt`, a landing page). They are copied to the repository of that name, because crawlers only read `robots.txt` from the root of a domain. |
+| `root-domain/` | Files that belong at the root of `goodbyte-studio.github.io` (`robots.txt`, `llms.txt`, a landing page). They are copied to the repository of that name, because crawlers only read `robots.txt` from the root of a domain. |
 
 ```bash
 python site/build.py           # write docs/

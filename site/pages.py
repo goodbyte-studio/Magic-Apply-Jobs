@@ -5,8 +5,8 @@ One place holds each page's title, description, dates, related pages and FAQ, so
 the navigation, the sitemap and the HTML site map can never drift apart. `build.py` turns this into `docs/`.
 """
 
-SITE_URL = "https://sideeffects69.github.io/Magic-Apply-Jobs/"
-REPO_URL = "https://github.com/sideeffects69/Magic-Apply-Jobs"
+SITE_URL = "https://goodbyte-studio.github.io/Magic-Apply-Jobs/"
+REPO_URL = "https://github.com/goodbyte-studio/Magic-Apply-Jobs"
 RELEASES_URL = REPO_URL + "/releases"
 SITE_NAME = "Magic Apply - Jobs"
 VERSION = "1.0.0-beta.2"

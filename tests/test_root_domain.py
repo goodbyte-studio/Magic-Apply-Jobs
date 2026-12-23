@@ -1,5 +1,5 @@
 """
-The files that belong at the root of sideeffects69.github.io (kept in site/root-domain/ and copied to the repository of that name):
+The files that belong at the root of goodbyte-studio.github.io (kept in site/root-domain/ and copied to the repository of that name):
 robots.txt, llms.txt and a small landing page. Crawlers read robots.txt only from the root of a domain, so it cannot live in the
 project site. The maintainer wants every search engine and every AI crawler to be able to read the site; these tests keep it that way.
 """
@@ -15,7 +15,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 ROOT_DOMAIN = ROOT / "site" / "root-domain"
-SITE_URL = "https://sideeffects69.github.io/Magic-Apply-Jobs/"
+SITE_URL = "https://goodbyte-studio.github.io/Magic-Apply-Jobs/"
 
 
 def _pages():
@@ -57,7 +57,7 @@ def test_robots_txt_names_the_main_ai_crawlers_and_points_at_the_sitemap():
     text = (ROOT_DOMAIN / "robots.txt").read_text(encoding="utf-8")
     for agent in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"):
         assert re.search(rf"(?im)^User-agent:\s*{re.escape(agent)}\s*$", text), f"{agent} should be named"
-    assert _robots().site_maps() == [SITE_URL + "sitemap.xml"]
+    assert _robots().site_maps() == [SITE_URL + "sitemap.xml", "https://goodbyte-studio.github.io/NovelForge/sitemap.xml", "https://goodbyte-studio.github.io/goodbyte-studio-site/sitemap.xml"]
     assert (DOCS / "sitemap.xml").exists()
 
 
