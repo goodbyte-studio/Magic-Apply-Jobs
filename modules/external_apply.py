@@ -952,24 +952,9 @@ class ExternalApplier:
 
     # -------------------------------------------------------------------- run
     def run(self) -> ExternalResult:
-        self._deadline = time.monotonic() + self.settings.timeout_seconds
-        try:
-            self.origin_handle = self.driver.current_window_handle
-            return self._run()
-        except _Discarded:
-            return ExternalResult(FAILED, "Discarded by you before submitting", self._url(), filled=self._filled_total)
-        except NoSuchWindowException:
-            return ExternalResult(FAILED, "The browser window was closed", "", filled=self._filled_total)
-        except UnexpectedAlertPresentException:
-            try:
-                self.driver.switch_to.alert.dismiss()
-            except WebDriverException:
-                pass
-            return ExternalResult(NEEDS_MANUAL, "The site showed a pop-up message", self._url(), filled=self._filled_total)
-        except WebDriverException as error:
-            return ExternalResult(FAILED, f"Browser error: {type(error).__name__}", self._url(), filled=self._filled_total)
-        except Exception as error:      # a bug or an odd page must cost one job, never the whole run
-            return ExternalResult(FAILED, f"Unexpected error: {type(error).__name__}: {error}", self._url(), filled=self._filled_total)
+        """Review-only candidate: no driver method, consent or submit action."""
+        from manual_review_guard import MESSAGE
+        return ExternalResult(FAILED, MESSAGE, "", filled=0)
 
     def _result(self, status, detail, steps, unresolved=None) -> ExternalResult:
         return ExternalResult(status, detail, self._url(), steps, self._filled_total, unresolved or [])

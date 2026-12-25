@@ -12,6 +12,11 @@ GitHub:     https://github.com/sideeffects69
 version:    26.01.20.5.08
 '''
 
+# Review-only candidate: stop BEFORE importing browser or account code.
+from manual_review_guard import refuse_automation
+refuse_automation()
+
+
 
 # Imports
 import os

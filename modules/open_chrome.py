@@ -12,6 +12,11 @@ GitHub:     https://github.com/sideeffects69
 version:    26.01.20.5.08
 '''
 
+# Review-only candidate: stop BEFORE importing browser or account code.
+from manual_review_guard import refuse_automation
+refuse_automation()
+
+
 from modules.helpers import get_default_temp_profile, make_directories, find_installed_chrome_major_version
 from config.settings import run_in_background, auto_manage_driver, disable_extensions, safe_mode, file_name, failed_file_name, logs_folder_path, generated_resume_path
 from config.questions import default_resume_path

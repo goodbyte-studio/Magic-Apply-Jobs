@@ -1,3 +1,15 @@
+# Review proposal: manual application preparation only
+
+**Not a release.** This isolated candidate proposes a different, safer product direction. The default branch and published beta are unchanged. Do not build or share this as an update without the owner's informed approval.
+
+Open [manual/index.html](manual/index.html) locally (or double-click the existing Windows launcher in this review checkout). It takes one job's user-pasted requirements, factual evidence and draft answers, and prepares an offline text packet. Review and explicitly confirm that exact packet before using its copy/download controls. Editing a field invalidates that confirmation. The worksheet neither visits an employer or LinkedIn, signs in, fills external forms, accepts terms nor submits an application. No AI or network calls, payment, credentials, profile import or persistent storage are required. The user must make all external actions manually.
+
+The old browser automation paths are blocked in this candidate, including background, external company, direct bot and portable bot mode. The legacy source is left for review and a reversible decision, not as a supported alternative. The old published site/README claims below describe the unchanged public beta, not this review proposal. LinkedIn's [official prohibited software policy](https://www.linkedin.com/help/linkedin/answer/a1341387/prohibited-software-and-extensions) does not permit third-party activity automation. Other employers' terms and privacy requirements also need separate review.
+
+See [manual review rationale and tests](docs/MANUAL_REVIEW_PROPOSAL.md). The portable EXE has not been built or published for this candidate. The original automated-mode tests are not applicable to the new product contract; run the focused no-action tests instead. All existing profile data is untouched.
+
+---
+
 <div align="center">
 
 # Magic Apply - Jobs

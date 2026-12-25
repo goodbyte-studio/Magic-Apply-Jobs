@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{script_hash}}'; style-src 'sha256-{{style_hash}}'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Magic Apply | Manual application preparation review</title>
+<style>{{style}}</style>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">MAGIC APPLY · MANUAL REVIEW PROPOSAL</p><h1>Prepare one application thoughtfully.</h1><p>Paste a job description and your own evidence. Review a local draft packet, then copy or save it for your own manual application. This worksheet does not search, sign in, fill employer forms, consent or submit.</p></header>
+<aside class="notice"><strong>Review build only.</strong> No browser automation or AI requests. Do not include passwords, government IDs, financial details or unnecessary sensitive information. The page keeps entries only in this open page; use the explicit download to keep a copy.</aside>
+<section aria-labelledby="source-heading">
+<h2 id="source-heading">1 · Job details</h2>
+<label for="role">Role</label><input id="role" maxlength="180" placeholder="e.g. Account Manager">
+<label for="company">Employer</label><input id="company" maxlength="180">
+<label for="reference">Job reference (optional, copied text only)</label><input id="reference" maxlength="1200" placeholder="Paste a link or reference for yourself">
+<label for="description">Job description or required qualifications</label><textarea id="description" rows="6" maxlength="24000"></textarea>
+</section>
+<section aria-labelledby="evidence-heading">
+<h2 id="evidence-heading">2 · Your evidence and draft</h2>
+<label for="evidence">Relevant achievements, experience and transferable skills</label><textarea id="evidence" rows="5" maxlength="18000" placeholder="Only facts you can verify"></textarea>
+<label for="answers">Draft answers / cover-letter notes</label><textarea id="answers" rows="6" maxlength="18000"></textarea>
+<label for="questions">Unknowns or questions to answer manually</label><textarea id="questions" rows="3" maxlength="8000"></textarea>
+<button type="button" id="prepare">Prepare review packet</button>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section id="review" hidden aria-labelledby="review-heading">
+<h2 id="review-heading">3 · Review this application packet</h2>
+<p>Check each answer against your actual experience and the employer's instructions. Review privacy and terms directly on the employer's website. Revising any field requires a new review.</p>
+<pre id="packet" tabindex="0" aria-label="Application packet"></pre>
+<label class="check"><input id="confirm" type="checkbox"> I reviewed the exact packet and will submit or consent myself, if appropriate.</label>
+<div class="actions"><button id="copy" type="button" disabled>Copy reviewed packet</button><button id="download" type="button" disabled>Download reviewed packet</button></div>
+</section>
+<footer>Submission is always manual. No third-party accounts, tracking, applications, or consent actions are connected.</footer>
+</main>
+<script>{{script}}</script>
+</body>
+</html>

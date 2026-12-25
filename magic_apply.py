@@ -68,18 +68,21 @@ def _selftest() -> int:
 
 
 def main() -> int:
-    multiprocessing.freeze_support()
-    args = sys.argv[1:]
-    if "--selftest" in args:
-        return _selftest()
-    if "--run-bot" in args:
-        sys.argv = [sys.argv[0]] + [a for a in args if a != "--run-bot"]
-        import runAiBot                       # opens Chrome as it loads, like `python runAiBot.py`
-        runAiBot.main()
-        return 0
-    os.environ.setdefault("PANEL_OPEN_BROWSER", "1")
-    import app
-    app.main()
+    # The review candidate does not reuse legacy browser/account settings.
+    from pathlib import Path
+    import webbrowser
+    from manual_review_guard import MESSAGE
+    if "--run-bot" in sys.argv or getattr(sys, "frozen", False):
+        print(MESSAGE)
+        return 2
+    if "--selftest" in sys.argv:
+        print("Review proposal: no portable build verified; open manual/index.html.")
+        return 2
+    page = Path(__file__).resolve().parent / "manual" / "index.html"
+    if not page.is_file():
+        print("Manual worksheet is missing. Do not run the legacy automation.")
+        return 2
+    webbrowser.open(page.as_uri())
     return 0
 
 

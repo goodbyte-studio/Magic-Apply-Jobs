@@ -19,6 +19,11 @@ SECURITY: this app handles LinkedIn credentials, so it binds to 127.0.0.1 only
 (never 0.0.0.0) and runs with debug OFF. Do not change these.
 '''
 
+if __name__ == '__main__':
+    from manual_review_guard import refuse_automation
+    refuse_automation()
+
+
 from flask import Flask, request, jsonify, render_template, send_file, abort
 import atexit
 import csv
@@ -220,10 +225,8 @@ FROZEN = bool(getattr(sys, "frozen", False))     # True inside the portable Magi
 
 
 def _bot_command():
-    '''The command used to launch the bot. Isolated so tests can monkeypatch it.'''
-    if FROZEN:
-        return [sys.executable, "--run-bot"]         # the exe starts itself again, in bot mode
-    return [sys.executable, os.path.join(ROOT, "runAiBot.py")]
+    from manual_review_guard import refuse_automation
+    refuse_automation()
 
 
 def _is_running() -> bool:
@@ -626,49 +629,9 @@ def api_save_config():
 
 @app.route('/api/run', methods=['POST'])
 def api_run():
-    '''Starts the bot as a subprocess if it isn't already running.'''
-    global _bot_proc
-    with _bot_lock:
-        if _is_running():
-            return jsonify({"running": True, "pid": _bot_proc.pid,
-                            "message": "The tool is already running."})
-        log_file = None
-        try:
-            # Truncate the log at the start of each run.
-            log_file = open(LOG_PATH, "w", encoding="utf-8")
-            # PYTHONIOENCODING=utf-8: without it, the bot's own print() calls encode
-            # using the Windows console's codepage (cp1252) even though stdout is
-            # redirected to this UTF-8 log file - job titles/companies/descriptions
-            # scraped from LinkedIn routinely contain characters cp1252 can't encode
-            # (accents, emoji, non-Latin scripts), crashing print_lg() and showing a
-            # misleading "log.txt is occupied" alert that has nothing to do with the file.
-            env = os.environ.copy()
-            env["PYTHONIOENCODING"] = "utf-8"
-            if FROZEN:
-                env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"   # make the second copy of the exe unpack itself fresh
-            popen_kwargs = {
-                "cwd": DATA_DIR if FROZEN else ROOT,
-                "stdout": log_file,
-                "stderr": subprocess.STDOUT,
-                "env": env,
-            }
-            if os.name == "nt":
-                popen_kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
-            else:
-                popen_kwargs["start_new_session"] = True
-            _bot_proc = subprocess.Popen(_bot_command(), **popen_kwargs)
-            # The bot has its own copy of the handle; close ours explicitly instead of relying on garbage collection.
-            log_file.close()
-        except Exception as err:
-            if log_file is not None:
-                log_file.close()
-            return jsonify({"running": False, "error": str(err)}), 500
-        try:
-            with open(PID_PATH, "w", encoding="utf-8") as pid_file:
-                pid_file.write(str(_bot_proc.pid))
-        except OSError:
-            pass
-        return jsonify({"running": True, "pid": _bot_proc.pid})
+    """Legacy API deliberately cannot start a browser in the review candidate."""
+    from manual_review_guard import MESSAGE
+    return jsonify({"running": False, "error": MESSAGE}), 409
 
 
 @app.route('/api/stop', methods=['POST'])
@@ -1043,6 +1006,8 @@ def _wait_for_running_instance(seconds: float = 5.0):
 
 
 def main() -> None:
+    from manual_review_guard import refuse_automation
+    refuse_automation()
     '''Starts the local control panel (or reuses one that is already running).'''
     # SECURITY: localhost only, debug OFF. This app handles credentials.
     open_browser = os.environ.get("PANEL_OPEN_BROWSER", "").strip() not in ("", "0", "false", "False")
@@ -1112,4 +1077,5 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    from manual_review_guard import refuse_automation
+    refuse_automation()
